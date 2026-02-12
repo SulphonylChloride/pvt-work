@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's Day TARSH ♥︎</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+h1 {
+    font-size: 8vw;
+    margin-top: 20px;
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff;
+    opacity: 0;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 25px #fff, 0 0 40px #fff; }
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 12px;
+    min-width: 120px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px white;
+}
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(0,0,0,0.9);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid white;
+    box-shadow: 0 0 20px white;
+    transition: 0.5s ease;
+    z-index: 10;
+    max-width: 90%;
+}
+
+.popup.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.popup h2 {
+    font-size: 6vw;
+    text-shadow: 0 0 10px white;
+    white-space: pre-wrap;
+}
+
+.heart, .explosion-heart {
+    position: absolute;
+    font-size: 30px;
+    color: white;
+    text-shadow: 0 0 10px white, 0 0 20px white;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+
+.heart {
+    animation: float 4s linear infinite;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+.petal {
+    position: absolute;
+    font-size: 22px;
+    animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(800px) rotate(360deg); opacity: 0; }
+}
+
+#letterMessage {
+    margin-top: 50px;
+    font-size: 5vw;
+    line-height: 1.8em;
+}
+
+#letterContainer {
+    width: 90%;
+    max-width: 700px;
+    font-size: 5vw;
+    line-height: 1.8em;
+    text-align: left;
+    margin: 20px auto;
+}
+
+.letter-char {
+    display: inline-block;
+    opacity: 0;
+    animation: fadeInChar 0.05s forwards;
+}
+
+@keyframes fadeInChar {
+    to { opacity: 1; }
+}
+
+.heart-fade {
+    display: inline-block;
+    opacity: 0;
+    animation: heartFade 1s forwards;
+}
+
+@keyframes heartFade {
+    to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<button onclick="startAnimation()">Click Me ♥︎</button>
+<h1 id="mainMessage">Happy Valentine's Day TARSH ♥︎</h1>
+
+<div class="popup" id="popup">
+    <h2>Will you be my Valentine? ✉️</h2>
+    <button onclick="sayYes(event)">Yes ♥︎</button>
+    <button onclick="sayYes(event)">Yes ✨</button>
+</div>
+
+<div id="letterMessage"></div>
+<div id="letterContainer"></div>
+
+<script>
+const letter = `To my dearest Tarsh,
+
+I wanted to take a moment to tell you how much you truly mean to me ♥︎.
+
+Your laugh is my favorite sound, and your smile is the brightest part of every day ♥︎.
+
+I still find myself thinking about the sweet moments we shared together-✨ and many more to come,
+and it reminds me just how lucky I am to have you by my side ♥︎.
+
+Thank you for being exactly who you are and for making every moment feel like an adventure ♥︎.
+
+You are my heart, my home, and my favorite person in the world ♥︎. 
+
+Happy Valentine's Day ♥︎.
+
+Made by, her's truly ♥︎`;
+
+// Star Animation 
+for(let i=0;i<120;i++){
+    const star=document.createElement("div");
+    star.classList.add("star");
+    star.style.left=Math.random()*window.innerWidth+"px";
+    star.style.top=Math.random()*window.innerHeight+"px";
+    document.body.appendChild(star);
+}
+
+// Hearts Animation - elements attribute fixing.
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="♥︎";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.top=window.innerHeight+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+}
+
+// Petal Animation - emoji badi mushkil se set huaaaa....
+function createPetal(){
+    const petal=document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML="🌺";
+    petal.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(petal);
+    setTimeout(()=>petal.remove(),6000);
+}
+
+let heartInterval, petalInterval;
+
+// popup ki animation start sequence
+function startAnimation(){
+    document.querySelector("button").style.display="none";
+    document.getElementById("mainMessage").style.opacity="1";
+    heartInterval=setInterval(createHeart,300);
+    petalInterval=setInterval(createPetal,600);
+    setTimeout(()=>{document.getElementById("popup").classList.add("active");},2500);
+}
+
+// after answer event
+function sayYes(event){
+    document.getElementById("popup").classList.remove("active");
+    document.getElementById("letterMessage").innerHTML="Hehe, aur koi option nai hai tere pe 🥰🔪<br>Scroll down ↓";
+    heartExplosion(event);
+    fireworks();
+    setTimeout(loadLetter,1000);
+}
+
+// heart explosion effect (bohot time laga par it will go unnoticed)
+function heartExplosion(event){
+    for(let i=0;i<25;i++){
+        const heart=document.createElement("div");
+        heart.classList.add("explosion-heart");
+        heart.innerHTML="♥︎";
+        heart.style.left=event.clientX+"px";
+        heart.style.top=event.clientY+"px";
+        const x=(Math.random()-0.5)*500+"px";
+        const y=(Math.random()-0.5)*500+"px";
+        heart.style.setProperty('--x',x);
+        heart.style.setProperty('--y',y);
+        heart.style.animation="explode 1s ease-out forwards";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),1000);
+    }
+}
+
+// fireworks animation sequence - mujhe khud nai pata fireworks aayi kaha animation mein...
+function fireworks(){
+    for(let i=0;i<10;i++){
+        const firework=document.createElement("div");
+        firework.classList.add("explosion-heart");
+        firework.innerHTML="✨";
+        firework.style.left=Math.random()*window.innerWidth+"px";
+        firework.style.top=Math.random()*window.innerHeight+"px";
+        firework.style.animation="explode 1s ease-out forwards";
+        document.body.appendChild(firework);
+        setTimeout(()=>firework.remove(),1000);
+    }
+}
+
+// Letter Typing Animation - Itni der kyu lag gayi isme :( tab bhi badhiya nai bani alag baat hai xD.
+async function loadLetter(){
+    const container=document.getElementById("letterContainer");
+    container.innerHTML="";
+    container.style.whiteSpace="pre-wrap"; // new line ki animation
+    const paragraphs = letter.split("\n\n");
+    for(const para of paragraphs){
+        const p=document.createElement("p");
+        p.style.margin="0.8em 0";
+        p.style.whiteSpace="pre-wrap"; // spacing bw words ka code
+        const chars = para.split("");
+        for(const c of chars){
+            const span=document.createElement("span");
+            span.classList.add("letter-char");
+            span.innerText=c;
+            p.appendChild(span);
+            await new Promise(r => setTimeout(r,35)); // typing speed jo abhi tak samajh nai aayi 
+        }
+        const heartSpan=document.createElement("span");
+        heartSpan.classList.add("heart-fade");
+        heartSpan.innerText=" ♥︎";
+        p.appendChild(heartSpan);
+        container.appendChild(p); // I LOVE YOU SEENUU :)
+    }
+}
+</script>
+</body>
+</html>
